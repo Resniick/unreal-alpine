@@ -2,7 +2,16 @@
 
 A downhill ski game in Unreal Engine 5.9. Choose a track, ski between the gates and beat your own best score. Your best run on each track comes back as a blue ghost.
 
-## Get started
+## Play it
+
+You do not need Unreal Engine. On 64-bit Windows 10 or 11 with a DirectX 12 graphics card:
+
+1. Download `Alpine-Windows.zip` from the [latest release](https://github.com/Resniick/unreal-alpine/releases/latest).
+2. Unpack the whole folder and open `Alpine.exe`.
+
+Windows may warn about an unknown program, because the game is not signed. Choose **More info**, then **Run anyway**.
+
+## Build it yourself
 
 You need Windows and:
 - Unreal Engine 5.9, including its **Templates and Feature Packs** option
@@ -49,6 +58,7 @@ Close the editor before running these:
 | `Tools\rebuild.ps1` | Compiles, then rebuilds materials and levels |
 | `Tools\shots.ps1` | Lets the autopilot ski and saves pictures |
 | `Tools\package.ps1` | Makes the stand-alone game |
+| `Tools\zip.ps1` | Packs that game into a zip to share |
 
 Run them the same way as `build.ps1` above.
 

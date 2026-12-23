@@ -16,6 +16,7 @@ Run scripts from the project root with `powershell -ExecutionPolicy Bypass -File
 | Compile, materials, bake levels | `Tools\rebuild.ps1 [-Tracks Sonnenhang] [-KeepMeshes] [-SkipMaterials] [-SkipCode]` |
 | Autopilot run with pictures | `Tools\shots.ps1 -Track Adlerhorst -At '4,10,20'`, saved in `Saved\Shots` |
 | Stand-alone game | `Tools\package.ps1`, saved in `Packaged\Windows` |
+| Zip for a GitHub release | `Tools\zip.ps1` after packaging, saved as `Packaged\Alpine-Windows.zip` (without debug files and the user's folder name) |
 
 - Tests run in a headless editor, so even one takes about a minute. Tests must be compiled first; `test.ps1` does not build.
 - `test.ps1` also prints the autopilot's time, score and top speed on each track. Use that when tuning handling or medals.

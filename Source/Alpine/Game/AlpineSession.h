@@ -13,6 +13,7 @@ class ALPINE_API UAlpineSession : public UGameInstanceSubsystem
 
 public:
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	virtual void Deinitialize() override;
 
 	UPROPERTY() TObjectPtr<UAlpineSaveGame> Save;
 	/** Set before opening a map to go straight to the start hut instead of the menu. */

@@ -7,6 +7,7 @@
 #include "Game/AlpineCapture.h"
 #include "GameFramework/GameUserSettings.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/ConfigCacheIni.h"
 #include "Scalability.h"
 
 namespace
@@ -21,6 +22,18 @@ void UAlpineSession::Initialize(FSubsystemCollectionBase& Collection)
 	if (SavesToDisk()) Save = Cast<UAlpineSaveGame>(UGameplayStatics::LoadGameFromSlot(SaveSlotName(), 0));
 	if (!Save) Save = NewObject<UAlpineSaveGame>(this);
 	if (!GIsEditor) SetQuality(Save->Quality);
+}
+
+void UAlpineSession::Deinitialize()
+{
+	Super::Deinitialize();
+	// On the first start on a PC the graphics driver prepares every shader. A normal exit waits for all of them, which kept
+	// the game running unseen for a minute. Records are written as soon as they change, so a packaged game can stop right here.
+	if (IsEngineExitRequested() && FPlatformProperties::RequiresCookedData())
+	{
+		GConfig->Flush(false);
+		FPlatformMisc::RequestExit(true);
+	}
 }
 
 void UAlpineSession::Store() const
