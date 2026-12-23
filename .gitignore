@@ -1,0 +1,39 @@
+# Made by Unreal when it compiles, cooks or runs
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/**/FileOpenOrder/
+
+# The finished game. Make it with Tools\package.ps1
+Packaged/
+
+# Epic's mannequin. Tools\engine.ps1 copies it from the engine
+Content/Characters/
+
+# Personal editor folders
+Content/Developers/
+Content/Collections/
+
+# Copies the editor makes of the fonts. The game loads the .ttf files
+Content/Slate/Fonts/*.uasset
+
+# Made by the scripts in Tools, and not needed to build or import
+Tools/Bake/out/
+Tools/Art/out/preview_*.png
+__pycache__/
+*.blend1
+
+# Code editors
+.vs/
+.vscode/
+.idea/
+*.sln
+*.slnx
+*.suo
+*.user
+*.VC.db
+
+# Settings and secrets for one computer only
+.claude/settings.local.json
+.env
